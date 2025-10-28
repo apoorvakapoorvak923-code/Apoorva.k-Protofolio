@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Apoorva K — Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* default (dark teal) */
+      --bg: #0b1220;
+      --surface: rgba(255,255,255,0.02);
+      --text: #e6eef6;
+      --muted: #9fb0c7;
+      --accent: #14b8a6;     /* teal */
+      --accent-2: #7c3aed;   /* violet fallback */
+      --glow: rgba(20,184,166,0.18);
+      --card-border: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+
+    /* light theme */
+    [data-theme="light"]{
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f1724;
+      --muted: #64748b;
+      --card-border: rgba(15,23,36,0.04);
+      --glow: rgba(124,58,237,0.06);
+      --shadow: 0 12px 36px rgba(15,23,36,0.06);
+    }
+
+    /* color options (overrides accent + glow) */
+    [data-color="teal"]{ --accent: #14b8a6; --glow: rgba(20,184,166,0.16); }
+    [data-color="rose"]{ --accent: #fb7185; --glow: rgba(251,113,133,0.14); }
+    [data-color="violet"]{ --accent: #7c3aed; --glow: rgba(124,58,237,0.14); }
+    [data-color="amber"]{ --accent: #f59e0b; --glow: rgba(245,158,11,0.12); }
+    [data-color="blue"]{ --accent: #3b82f6; --glow: rgba(59,130,246,0.12); }
+
+    /* base layout */
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; margin:0; padding:0; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:1100px; margin:28px auto; padding:20px; }
+
+    /* theme switcher UI */
+    .controls{
+      position: fixed; top:18px; right:18px; display:flex; gap:8px; align-items:center; z-index:999;
+    }
+    .controls select, .controls button{
+      padding:8px 10px; border-radius:8px; background:var(--surface); color:var(--text);
+      border:1px solid var(--card-border); cursor:pointer; font-weight:600;
+    }
+    .controls button { min-width:40px; text-align:center; }
+
+    header{ text-align:center; margin-top:12px; margin-bottom:20px; }
+    .hero{
+      display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .profile{
+      width:170px; height:170px; border-radius:16px; overflow:hidden; border:3px solid var(--accent);
+      box-shadow:0 10px 30px var(--glow); background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .profile img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .name{
+      font-family: 'Orbitron', sans-serif; font-size:38px; letter-spacing:1px; font-weight:600;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .tagline{ color:var(--accent); font-weight:700; margin-top:6px; }
+
+    .cta-row{ display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+    .btn{
+      padding:10px 14px; border-radius:10px; border:2px solid var(--accent); background:transparent; color:var(--accent);
+      font-weight:700; cursor:pointer; transition: all .18s ease; box-shadow: 0 8px 24px var(--glow);
+    }
+    .btn:hover{ transform:translateY(-4px); background:var(--accent); color:#061018; box-shadow:0 18px 40px var(--glow); }
+
+    main{ display:grid; gap:22px; margin-top:18px; }
+
+    .card{
+      background:var(--surface); border-radius:var(--radius); padding:18px; border:1px solid var(--card-border);
+      box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 20px 48px var(--glow); }
+
+    h2{ margin:0 0 10px 0; color:var(--accent); font-family: 'Orbitron', sans-serif; letter-spacing:0.6px; }
+    p.lead{ margin:8px 0 0 0; color:var(--muted); line-height:1.6; }
+
+    /* about layout */
+    .about-grid{ display:grid; grid-template-columns: 160px 1fr; gap:18px; align-items:center; }
+    .about-grid img{ width:100%; border-radius:10px; border:2px solid var(--card-border); }
+
+    /* projects */
+    .projects .project{ padding:12px 0; border-bottom:1px dashed rgba(0,0,0,0.06); }
+    .project:last-child{ border-bottom:none; }
+    .project h3{ margin:6px 0; color:var(--text); }
+    .meta{ color:var(--muted); font-weight:700; margin-top:6px; }
+
+    ul.skills{ display:flex; gap:10px; flex-wrap:wrap; list-style:none; padding:0; margin:8px 0; }
+    ul.skills li{ background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent); padding:8px 10px; border-radius:8px; border:1px solid var(--card-border); color:var(--muted); font-weight:600; }
+
+    .cert-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .cert{ padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border:1px solid var(--card-border); text-align:center; color:var(--muted); font-weight:700; }
+
+    footer{ margin-top:14px; text-align:center; color:var(--muted); font-size:14px; padding:18px 0 36px; }
+
+    /* small screens */
+    @media (max-width:820px){
+      .about-grid{ grid-template-columns:1fr; text-align:center; }
+      .hero{ align-items:center; }
+    }
+
+    /* small utilities */
+    .small{ font-size:0.92rem; color:var(--muted); }
+    .link-pill{ display:inline-block; padding:8px 12px; border-radius:10px; border:1px solid var(--card-border); background:transparent; color:var(--accent); font-weight:700; }
+    .muted{ color:var(--muted); }
+    input[type=file]{ display:none; }
+    .photo-actions{ display:flex; gap:8px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body data-theme="dark" data-color="teal">
+  <div class="controls" aria-hidden="false">
+    <button id="themeToggle" title="Toggle light / dark">☀️</button>
+    <select id="colorPicker" title="Choose accent color" aria-label="Choose accent color">
+      <option value="teal">Teal</option>
+      <option value="rose">Rose</option>
+      <option value="violet">Violet</option>
+      <option value="amber">Amber</option>
+      <option value="blue">Blue</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <div class="profile" id="profileWrap">
+          <!-- profile image will be inserted here -->
+          <img id="profileImg" src="" alt="Apoorva K — profile photo" />
+        </div>
+
+        <div style="min-width:260px">
+          <div class="name">Apoorva K</div>
+          <div class="tagline">AI/ML • Python • Designer • Computer Science & Engineering</div>
+
+          <div class="photo-actions" style="margin-top:12px;">
+            <label for="photoInput" class="btn" title="Change photo" style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+              📷 Change Photo
+            </label>
+            <input id="photoInput" type="file" accept="image/*" />
+            <button id="removePhoto" class="btn" title="Remove saved profile picture">🗑 Remove Photo</button>
+          </div>
+
+          <div class="cta-row" style="margin-top:14px;">
+            <a class="btn" href="mailto:apoorvakapoorvak923@gmail.com">📧 Email</a>
+            <a class="btn" href="tel:+918088676899">📞 8088676899</a>
+            <a class="btn" href="https://github.com/apoorvakapoorvak923-code" target="_blank" rel="noopener">💻 GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/apoorva-k-53741a368?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">🔗 LinkedIn</a>
+            <a class="btn" href="https://1drv.ms/w/c/efd08d9da08ac3bf/EavYX0DXQLxIqU8bflMfYYUB157VDSZApCa1cPmUh20yyg?e=hOLJYG" target="_blank" rel="noopener">📄 Resume</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="lead" style="max-width:920px;margin:auto;">
+        I’m <strong>Apoorva K</strong>, a passionate Computer Science and Engineering student with a deep interest in Artificial Intelligence, Machine Learning, and Python programming. I love exploring how intelligent systems can make everyday life smarter and more efficient.
+        With a creative eye for design and a curiosity for innovation, I enjoy turning ideas into real, user-friendly solutions — whether it’s developing an AI project or crafting an engaging interface. I’m constantly learning new technologies, collaborating with others, and growing my skills to build a future where creativity meets intelligence.
+      </p>
+    </header>
+
+    <main>
+      <!-- Education + Skills -->
+      <section class="card" aria-labelledby="eduHeading">
+        <h2 id="eduHeading">Education</h2>
+        <p class="small"><strong>Sapthagiri NPS University</strong> — B.E. in Computer Science & Engineering (Expected 2028)</p>
+
+        <div style="margin-top:12px;">
+          <h3 style="margin:0 0 6px 0; color:var(--accent); font-family: 'Orbitron', sans-serif; font-size:18px;">Skills</h3>
+          <ul class="skills" aria-label="Skills list">
+            <li>Python</li>
+            <li>DSA</li>
+            <li>HTML</li>
+            <li>AI / ML</li>
+            <li>Design</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="card projects" aria-labelledby="projHeading">
+        <h2 id="projHeading">Projects</h2>
+
+        <div class="project">
+          <h3>Face Mask Detection</h3>
+          <p class="small">An AI/Computer Vision solution to detect face masks in images/video using OpenCV and TensorFlow.</p>
+          <p class="meta">Tech: Python • OpenCV • TensorFlow • Keras</p>
+        </div>
+
+        <div class="project">
+          <h3>Stopwatch (Stop Watching)</h3>
+          <p class="small">A simple timer/stopwatch utility built as a web app and Python desktop tool for timing tasks.</p>
+          <p class="meta">Tech: HTML • CSS • JS / Python</p>
+        </div>
+
+        <div class="project">
+          <h3>Responsive Landing Page</h3>
+          <p class="small">A clean, responsive landing page template with modern layout and accessible markup.</p>
+          <p class="meta">Tech: HTML • CSS • Responsive Design</p>
+        </div>
+
+        <div class="project">
+          <h3>To-Do Web App</h3>
+          <p class="small">A minimal CRUD to-do list web application with local-storage persistence and responsive UI.</p>
+          <p class="meta">Tech: HTML • CSS • JavaScript</p>
+        </div>
+
+        <div class="project">
+          <h3>Quiz Game Application</h3>
+          <p class="small">A timed multiple-choice quiz web app with scoring and progress tracking.</p>
+          <p class="meta">Tech: HTML • CSS • JavaScript</p>
+        </div>
+
+        <div class="project">
+          <h3>Gesture Domotics (Gesture-Based Domotics)</h3>
+          <p class="small">Gesture-controlled home automation demo showcased at Project Expo 2025 — webcam gestures control appliances through microcontroller communication.</p>
+          <p class="meta">Tech: Python • MediaPipe • Arduino/NodeMCU</p>
+        </div>
+
+        <div class="project">
+          <h3>Expense Tracker</h3>
+          <p class="small">A lightweight expense tracker to add, categorize and view expense reports with JSON export.</p>
+          <p class="meta">Tech: Python • JSON • Matplotlib</p>
+        </div>
+      </section>
+
+      <!-- Certificates -->
+      <section class="card" aria-labelledby="certHeading">
+        <h2 id="certHeading">Certificates & Achievements</h2>
+
+        <div class="cert-grid" role="list">
+          <div class="cert" role="listitem">Complete Ethical Hacking — From Zero to Hero (Udemy)</div>
+          <div class="cert" role="listitem">Gesture Domotics — Project Expo 2025 (Participation)</div>
+          <div class="cert" role="listitem">Diploma in Office Management (with Tally Prime)</div>
+          <div class="cert" role="listitem">Introduction to Python — Basic Course</div>
+          <div class="cert" role="listitem">Hackathon experience — hands-on, team-based problem solving</div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="card" aria-labelledby="contactHeading">
+        <h2 id="contactHeading">Contact</h2>
+
+        <p class="small">📞 Phone: <a class="link-pill" href="tel:+918088676899">+91 80886 76899</a></p>
+        <p class="small">📧 Email: <a class="link-pill" href="mailto:apoorvakapoorvak923@gmail.com">apoorvakapoorvak923@gmail.com</a></p>
+        <p class="small">💻 GitHub: <a class="link-pill" href="https://github.com/apoorvakapoorvak923-code" target="_blank" rel="noopener">github.com/apoorvakapoorvak923-code</a></p>
+        <p class="small">🔗 LinkedIn: <a class="link-pill" href="https://www.linkedin.com/in/apoorva-k-53741a368?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener">View profile</a></p>
+        <p style="margin-top:10px;" class="small">📄 Resume: <a class="link-pill" href="https://1drv.ms/w/c/efd08d9da08ac3bf/EavYX0DXQLxIqU8bflMfYYUB157VDSZApCa1cPmUh20yyg?e=hOLJYG" target="_blank" rel="noopener">Download/Preview</a></p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="small">Built with ❤️ by Apoorva K — AI/ML • Python • Designer</div>
+    </footer>
+  </div>
+
+  <script>
+    // DOM refs
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const colorPicker = document.getElementById('colorPicker');
+    const photoInput = document.getElementById('photoInput');
+    const profileImg = document.getElementById('profileImg');
+    const removePhotoBtn = document.getElementById('removePhoto');
+
+    // Initialization: apply saved theme & color
+    const savedTheme = localStorage.getItem('portfolio_theme') || 'dark';
+    const savedColor = localStorage.getItem('portfolio_color') || 'teal';
+
+    body.setAttribute('data-theme', savedTheme);
+    body.setAttribute('data-color', savedColor);
+    colorPicker.value = savedColor;
+    themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+    // Theme toggle
+    themeToggle.addEventListener('click', () => {
+      const cur = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', cur);
+      localStorage.setItem('portfolio_theme', cur);
+      themeToggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Color picker
+    colorPicker.addEventListener('change', (e) => {
+      const c = e.target.value;
+      body.setAttribute('data-color', c);
+      localStorage.setItem('portfolio_color', c);
+    });
+
+    // Profile photo: load saved image or fallback avatar
+    const SAVED_PHOTO_KEY = 'portfolio_profile_photo';
+    const defaultAvatar = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="100%" height="100%" fill="#111827"/><g fill="#9fb0c7"><circle cx="300" cy="210" r="110"/><rect x="120" y="360" width="360" height="160" rx="80"/></g></svg>'
+    );
+
+    function loadSavedPhoto(){
+      const data = localStorage.getItem(SAVED_PHOTO_KEY);
+      if(data){
+        profileImg.src = data;
+      } else {
+        profileImg.src = defaultAvatar;
+      }
+    }
+
+    loadSavedPhoto();
+
+    // Photo change handler: read file, preview, save to localStorage
+    photoInput.addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        const dataUrl = e.target.result;
+        profileImg.src = dataUrl;
+        try {
+          // Save (may be large depending on file size) — warn in console if it fails
+          localStorage.setItem(SAVED_PHOTO_KEY, dataUrl);
+        } catch (err) {
+          console.warn('Could not save photo to localStorage (file may be too large). Preview will work until page reload.', err);
+        }
+      };
+      reader.readAsDataURL(file);
+      // reset input so same file can be picked again if needed
+      ev.target.value = '';
+    });
+
+    // Remove saved photo
+    removePhotoBtn.addEventListener('click', () => {
+      localStorage.removeItem(SAVED_PHOTO_KEY);
+      loadSavedPhoto();
+    });
+
+    // Accessibility: if localStorage blocked, just show avatar and continue
+    window.addEventListener('error', (e) => {
+      // swallow any localStorage quota errors silently
+      // no action required
+    });
+  </script>
+</body>
+</html>
